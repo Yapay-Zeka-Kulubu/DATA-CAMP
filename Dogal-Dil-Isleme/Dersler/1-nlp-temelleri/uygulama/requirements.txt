@@ -1,0 +1,9 @@
+numpy
+pandas
+matplotlib
+scikit-learn
+tiktoken
+openai>=1.40
+python-dotenv
+pydantic
+jupyterlab
