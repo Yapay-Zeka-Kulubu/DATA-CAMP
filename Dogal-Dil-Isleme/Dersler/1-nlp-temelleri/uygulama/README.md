@@ -8,15 +8,16 @@
 ## Kurulum
 ```bash
 pip install -r requirements.txt
-cp .env.example .env        # sonra kullandığınız sağlayıcının anahtarını yazın
+cp .env.example .env        # sonra GROQ_API_KEY satırına anahtarınızı yazın
 jupyter lab
 ```
 Veri setleri (SMS Spam Collection, GloVe 50d, TR-News test) ilk çalıştırmada `data/` klasörüne indirilir.
 
 ## Notebook 2 için
-- Sağlayıcı ve model notebook'un başındaki `PROVIDER` hücresinden seçilir (OpenAI, Gemini, Groq, OpenRouter).
-- Bütün API cevapları `data/onbellek_*.jsonl` dosyasına yazılır; yeniden çalıştırmak ücretsizdir.
-- API anahtarı olmadan akışı denemek için: `MOCK_LLM=1 jupyter lab` (sonuçlar anlamsızdır, sadece kod testi içindir).
+- Model **Groq** üzerinden çağrılır. Ücretsiz anahtar: https://console.groq.com/keys (Colab'da 🔑 Secrets → `GROQ_API_KEY`).
+- Model adını değiştirmek için `.env` dosyasına `GROQ_MODEL=...` ekleyin.
+- Bütün API cevapları `data/onbellek_*.json` dosyasına yazılır; hücreleri yeniden çalıştırmak kota harcamaz.
+- API anahtarı yoksa notebook otomatik olarak **sahte moda** geçer (sonuçlar anlamsızdır, sadece kodun akışını görmek içindir).
 
 ## Alıştırmalar
 Her alıştırmanın altında boş bir `# Your code here` hücresi ve açılır kapanır bir **"Çözümü göster"** bölümü vardır.

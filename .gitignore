@@ -4,3 +4,4 @@ venv
 .env
 .ipynb_checkpoints/
 Dogal-Dil-Isleme/Dersler/1-nlp-temelleri/.github/
+.~lock.*#
