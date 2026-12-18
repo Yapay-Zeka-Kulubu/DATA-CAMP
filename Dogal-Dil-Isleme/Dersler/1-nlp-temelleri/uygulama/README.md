@@ -2,21 +2,23 @@
 
 | Notebook | İçerik |
 |---|---|
-| `01_nlp_temelleri_ve_spam.ipynb` | Veri keşfi, ön işleme, tokenizasyon (BPE sıfırdan, tiktoken), n-gram dil modeli, BoW/TF-IDF, GloVe, **Proje 1: spam filtresi** |
-| `02_llm_haber_ozetleme.ipynb` | **Proje 2:** LLM API ile Türkçe haber sınıflandırma + özetleme; 5 prompt tekniğinin karşılaştırılması (accuracy, macro-F1, ROUGE, JSON uyumu, süre, token, bootstrap, LLM-as-a-judge) |
+| `01_nlp_temelleri_ve_spam.ipynb` | Veri keşfi, ön işleme, tokenizasyon (BPE sıfırdan, tiktoken), GloVe kelime vektörleri, **Proje 1: spam filtresi** (Word2Vec/GloVe + Logistic Regression, sonra aynı soruyu LLM'e sormak) |
+| `02_llm_haber_ozetleme.ipynb` | **Proje 2:** TTC4900 haber verisini incelemek, LLM ile haberleri sınıflandırıp özetlemek; 4 prompt tekniğinin karşılaştırılması (zero-shot, rol + kurallar, few-shot, chain-of-thought) |
 
 ## Kurulum
 ```bash
 pip install -r requirements.txt
-cp .env.example .env        # sonra kullandığınız sağlayıcının anahtarını yazın
+cp .env.example .env        # sonra GROQ_API_KEY satırına anahtarınızı yazın
 jupyter lab
 ```
-Veri setleri (SMS Spam Collection, GloVe 50d, TR-News test) ilk çalıştırmada `data/` klasörüne indirilir.
+Veri setleri (SMS Spam Collection, GloVe 50d, TTC4900) ilk çalıştırmada `data/` klasörüne indirilir.
 
-## Notebook 2 için
-- Sağlayıcı ve model notebook'un başındaki `PROVIDER` hücresinden seçilir (OpenAI, Gemini, Groq, OpenRouter).
-- Bütün API cevapları `data/onbellek_*.jsonl` dosyasına yazılır; yeniden çalıştırmak ücretsizdir.
-- API anahtarı olmadan akışı denemek için: `MOCK_LLM=1 jupyter lab` (sonuçlar anlamsızdır, sadece kod testi içindir).
+## LLM bölümleri için
+- Model **Groq** üzerinden çağrılır. Ücretsiz anahtar: https://console.groq.com/keys (Colab'da 🔑 Secrets → `GROQ_API_KEY`).
+- Model adını değiştirmek için `.env` dosyasına `GROQ_MODEL=...` ekleyin.
+- Bütün API cevapları `data/` altındaki önbellek dosyalarına yazılır; hücreleri yeniden çalıştırmak kota harcamaz.
+- API anahtarı yoksa LLM bölümleri otomatik olarak **sahte moda** geçer (sonuçlar anlamsızdır, sadece kodun akışını görmek içindir).
 
 ## Alıştırmalar
-Her alıştırmanın altında boş bir `# Your code here` hücresi ve açılır kapanır bir **"Çözümü göster"** bölümü vardır.
+Her alıştırmanın önünde çözülmüş bir **👀 Örnek** vardır; alıştırma bu örneğin bir başka hâlini sorar.
+Altında boş bir `# Your code here` hücresi ve açılır kapanır bir **"Çözümü göster"** bölümü bulunur.

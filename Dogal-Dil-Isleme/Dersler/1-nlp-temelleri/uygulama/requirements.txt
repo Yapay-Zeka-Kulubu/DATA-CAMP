@@ -2,8 +2,9 @@ numpy
 pandas
 matplotlib
 scikit-learn
+gensim
 tiktoken
+pyarrow
 openai>=1.40
 python-dotenv
-pydantic
 jupyterlab
